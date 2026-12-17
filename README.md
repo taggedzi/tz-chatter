@@ -17,6 +17,10 @@ Open **Characters → Meet Sherlock Holmes**, choose a parent folder, and select
 
 Try **“What does Norbury mean to you?”**, then open Sources. To demonstrate persistent memory, supply a new fictional detail, verify its Markdown memory, and ask about it in a new chat. Model quality affects both portrayal and automatic extraction; the demonstration guide separates those checks.
 
+## An evening with Cleopatra
+
+A second literary pack, [Cleopatra](examples/characters/cleopatra/README.md), is free-standing and is not embedded in the app. Import `examples/characters/cleopatra` through **Settings → Vault**, then **Characters → Add**. She is staged in Alexandria before Actium: witty in company, direct in private, and explicit only when an adult guest clearly invites it. The pack has three scenes, a portrait, and sixteen source-backed notes. Holmes remains the featured installer.
+
 ## Project navigation
 
 - [AGENTS.md](AGENTS.md): instructions for any agent continuing development.

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "format": "tz-chatter-character-pack",
+  "character_id": "cleopatra",
+  "files": [
+    "character.md",
+    "persona.md",
+    "scene.md",
+    "locals/receiving-room.md",
+    "locals/garden.md",
+    "locals/correspondence.md",
+    "memories/people/cleopatra-charmian.md",
+    "memories/people/cleopatra-iras.md",
+    "memories/people/cleopatra-antony.md",
+    "memories/people/cleopatra-children.md",
+    "memories/relationships/cleopatra-antony-partnership.md",
+    "memories/relationships/cleopatra-private-circle.md",
+    "memories/episodic/cleopatra-cydnus.md",
+    "memories/episodic/cleopatra-feast.md",
+    "memories/episodic/cleopatra-salted-fish.md",
+    "memories/episodic/cleopatra-pearl.md",
+    "memories/semantic/cleopatra-presence.md",
+    "memories/semantic/cleopatra-languages.md",
+    "memories/semantic/cleopatra-alexandria.md",
+    "memories/semantic/cleopatra-two-registers.md",
+    "memories/semantic/cleopatra-desire-and-limits.md",
+    "memories/semantic/cleopatra-pack-provenance.md",
+    "assets/portrait.png"
+  ]
+}

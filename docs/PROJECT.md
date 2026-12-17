@@ -34,6 +34,8 @@ Versioned Windows x64 NSIS and Linux x86_64 AppImage releases use a manual, GitH
 
 ## Featured demonstration characters
 
+Additional literary packs may live under `examples/characters` and are imported through Settings → Vault. They are not embedded and are not the featured installer. The Cleopatra pack is one such pack: an Alexandrian evening meant for return conversation, with source-backed notes and an adult warmth limit.
+
 The Characters library offers an explicit action to create a personal copy of the embedded Sherlock Holmes pack. Its original literary portrayal includes a compact identity, user persona, reusable locations, portrait, and source-backed searchable background. Installation uses the same validated portable-pack importer and refuses existing destinations. It requires no source checkout, network connection, model download, or provider-specific identity settings. Canonical fictional background is distinct from new user conversations; demo transcripts and user facts are not preloaded. Author/operator documentation includes a repeatable evaluation that separates portrayal quality from actual retrieval and automatic memory formation (ADR-020).
 
 ## Component boundaries

@@ -1154,3 +1154,21 @@ The same storage tests ran on both parsers. The new fixture asserts the exact in
 Verification: 17 storage tests passed on the original parser. With the replacement, `cargo test --locked --manifest-path src-tauri/Cargo.toml` passed 218 tests with four existing live tests ignored, plus binary and doc targets. The suite includes bundled vault, transcript, and portable pack regressions. Rustfmt, strict all-target Clippy, and `git diff --check` passed. `cargo audit --file src-tauri/Cargo.lock` passed with zero vulnerabilities and four existing maintenance warnings (`proc-macro-error`, `zbus_names`, `zvariant`, and `zvariant_derive`). The prior `unsafe-libyaml` warning is gone.
 
 Files: src-tauri/Cargo.toml, src-tauri/Cargo.lock, src-tauri/src/storage.rs, docs/PLAN.md, docs/STATUS.md, and this entry. Next action: review the R15 PR and inspect its hosted checks.
+
+## 2026-11-29 — Cleopatra literary pack
+
+Added a free-standing character pack at examples/characters/cleopatra. It is an original portrayal of Cleopatra VII for an undated evening in Alexandria during the alliance with Antony and before Actium, drawn from Plutarch, with Shakespeare and Pliny labeled where used. The playable manifest has the identity, an unknown-guest persona, three scenes, sixteen accepted locked background notes, and a portrait. The desire-and-limits note is the only pinned memory. No transcript, user fact, or open thread is seeded, so initiative still waits for a real conversation. Explicit warmth is allowed only when an adult guest clearly invites it. Minors, non-consent, third parties, and cruelty are refused in the identity sheet and the pinned note.
+
+The portrait is an illustration edited from a public-domain photograph of the Berlin bust traditionally identified as Cleopatra. It is not an actor likeness. Author guides (README, CHARACTER_GUIDE, SOURCES, ART, DEMO) stay outside the manifest, matching Holmes.
+
+Verification: `cargo test --locked --manifest-path src-tauri/Cargo.toml --lib cleopatra_pack_imports_as_a_complete_vault` passed. The test imports the manifest, checks sixteen locked notes, the single pinned limit, three scenes, an empty transcript list, the portrait, a base prompt under 2,500 estimated tokens in every scene, and a round-trip export. The pack is imported through Settings → Vault and then Add. It is not wired into the featured Holmes installer. Release-gate work is unchanged. A live model conversation was not run.
+
+## 2026-12-16 — Land the Cleopatra pack on main
+
+R15 had already merged as PR #25 (`5ca3da9`) with hosted CI run 43971841202 and CodeQL run 43971841134 passing. This checkout still held the pack uncommitted on `codex/18-maintained-vault-yaml`.
+
+A later play session had been written into the example folder: chat `69ef5756-f1af-40d5-aff3-350cacf254cc`, five extracted episodic notes, and a `.tz-chatter` index. Those files are removed. The folder now matches `manifest.json` (23 playable files) plus the five author guides, with no transcript and no runtime index. Holmes remains the featured installer.
+
+`docs/STATUS.md` now records the merged pull request and points the next action at the T18 release evidence, issues #19–#22, and the separate T38/T39 checks. Publication stays on hold.
+
+Verification on main after the cleanup: `cargo test --locked --manifest-path src-tauri/Cargo.toml --lib cleopatra_pack_imports_as_a_complete_vault` passed (1 passed, 222 filtered).

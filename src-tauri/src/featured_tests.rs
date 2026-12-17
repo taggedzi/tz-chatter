@@ -247,3 +247,79 @@ fn holmes_new_fact_survives_reopen_and_rebuild_without_contaminating_other_vault
     .unwrap()
     .is_empty());
 }
+
+#[test]
+fn cleopatra_pack_imports_as_a_complete_vault() {
+    let scratch = Scratch::new();
+    let source = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../examples/characters/cleopatra");
+    let manifest: PackManifest =
+        serde_json::from_slice(&fs::read(source.join("manifest.json")).unwrap()).unwrap();
+    assert_eq!(manifest.character_id, "cleopatra");
+    assert_eq!(manifest.files.len(), 23);
+    let destination = scratch.0.join("cleopatra");
+    import_pack(&source, &destination, false).unwrap();
+    let vault = Vault::open(&destination).unwrap();
+    let character = vault.load_character().unwrap();
+    assert_eq!(character.id, "cleopatra");
+    assert!(character.system_prompt.contains("before Actium"));
+    assert!(character.system_prompt.contains("under eighteen"));
+    assert!(vault.list_transcripts().unwrap().is_empty());
+    assert_eq!(scene::list_locals(&vault).unwrap().len(), 3);
+    assert_eq!(
+        scene::load_scene_settings(&vault)
+            .unwrap()
+            .default_local
+            .as_deref(),
+        Some("receiving-room")
+    );
+    assert!(characters::load_portrait(vault.root()).unwrap().is_some());
+    let persona = scene::load_persona(&vault).unwrap();
+    assert!(persona.body.contains("not Antony"));
+    let mut store = MemoryStore::open(&vault, &character.id).unwrap();
+    let memories = store.list().unwrap();
+    assert_eq!(memories.len(), 16);
+    let pinned: Vec<_> = memories.iter().filter(|note| note.pinned).collect();
+    assert_eq!(pinned.len(), 1);
+    assert_eq!(pinned[0].id, "cleopatra-desire-and-limits");
+    assert!(pinned[0].body.contains("under eighteen"));
+    for note in &memories {
+        assert!(note.source_session_id.is_none() && note.source_turn_ids.is_empty());
+        assert!(note.locked);
+        assert_eq!(note.review_status, MemoryReviewStatus::Accepted);
+        assert_ne!(note.memory_type, MemoryType::OpenThreads);
+        assert!(
+            note.body.contains("https://"),
+            "missing portable source in {}",
+            note.id
+        );
+    }
+    drop(store);
+    for local in scene::list_locals(&vault).unwrap() {
+        let mut transcript = TranscriptDocument::new("budget-check", &character.id);
+        transcript.local = Some(local.id.clone());
+        let context = scene::resolve_prompt_context(&vault, &transcript).unwrap();
+        let layers = PromptLayers {
+            application_prompt: Some(DEFAULT_APPLICATION_PROMPT),
+            user_persona: context.persona.as_deref(),
+            scene_context: context.scene.as_deref(),
+        };
+        let base = build_prompt_with_memories(
+            &character,
+            layers,
+            &transcript,
+            "What is worth talking about tonight?",
+            &[],
+            PromptBudget::default(),
+        )
+        .unwrap();
+        assert!(
+            base.estimated_input_tokens < 2500,
+            "base={} scene={}",
+            base.estimated_input_tokens,
+            local.id
+        );
+    }
+    let exported = scratch.0.join("exported");
+    let round_trip = export_pack(&vault, &exported).unwrap();
+    assert_eq!(round_trip.files.len(), manifest.files.len());
+}

@@ -1,15 +1,16 @@
 # Live project status
 
-Last updated: 2026-11-16
+Last updated: 2026-12-16
 
 ## Current position
 
 - Project phase: T16 Windows tray and notification behavior is verified. The Milestone 7 leftover is T18.
 - Implemented: project documentation, agent continuity system, local Git source control, Tauri desktop shell, provider connections, portable vault storage, conversation lifecycle with restart resume, bounded prompt construction, rebuildable lexical memory indexing, guarded lexical and hybrid memory retrieval, memory review UI, per-turn context inspection, automatic completed-turn extraction enqueue/worker validation, durable initiative eligibility, labeled initiative delivery with silence/stale-work handling, the first validated portable character-pack workflow, T19/A01-A15 and R02 reliability remediation, auto-write of validated memories, hybrid retrieval by default with lexical fallback, portable user persona plus reusable scene locals, portable character portraits, session titles/search/in-place archive, last-exchange edit/regenerate/continue, per-character model and sampling, contradiction/supersession review, keyboard-first chat, an in-app composer emoji picker, and R03 GUI coherence remediation.
 - T01 delivered: React/TypeScript shell, Rust command boundary, frontend/Rust lockfiles, validation scripts, and a Windows launch check.
-- Repository: `main` tracks `origin/main` at `https://github.com/taggedzi/tz-chatter.git`. T19/A13 commit `6a08a51` contains the reviewed application sources.
-- Active task: R15 vault YAML compatibility is implemented and locally verified. R14 merged in PR #24.
-- Next action: review the R15 pull request and inspect its hosted checks. T39/T18/T38 release evidence is separate and publication stays on hold.
+- Repository: `main` tracks `origin/main` at `https://github.com/taggedzi/tz-chatter.git`. R15 is merged at `5ca3da9` (PR #25).
+- Active task: none. The Cleopatra sample pack is in the tree and matches its 23-file manifest.
+- Sample pack: `examples/characters/cleopatra` is a free-standing importable portrayal (identity, persona, three scenes, sixteen locked notes, one pinned limit, portrait, no transcript). It is not embedded. Holmes remains the featured installer. Import through Settings → Vault, then Characters → Add.
+- Next action: finish T18 visual Windows interaction and a live llama.cpp or LM Studio check, or narrow the support claim. GitHub issues #19–#22 are the remaining unmaintained Linux D-Bus/GTK warnings. The T39 packaged token check and the T38 hosted dry-run stay separate. Publication stays on hold.
 - Release readiness: hold public release pending the remaining gate. R02/R03 changes are covered by 172 passing Rust tests, 42 frontend unit tests, fmt/strict Clippy/lint/typecheck/build, and the R03 render harness; native computer-use initialization failed, so browser review used synthetic IPC and is not desktop/tray/accessibility verification. Current Windows Ollama native and compatible smoke tests pass; LM Studio :1234 is unavailable. Prior T33 Linux chat used a stub. macOS remains unverified.
 
 The user approved the architectural direction and requested a plan/status system that lets different agents continue without prior conversation context. T08 now retrieves bounded lexical memories into loopback-provider prompts; memory inspection, extraction, review, semantic ranking, initiative delivery, validated portable packs, and Windows packaging are implemented incrementally. R01 found current implementation defects in addition to the remaining native Windows interaction and provider coverage gaps. R02 addressed the implementation defects; the remaining release evidence is listed above and in `docs/RELEASE_REVIEW.md`.
@@ -20,7 +21,7 @@ The plan contains dependencies and acceptance criteria. This table is the author
 
 | ID | Task | State | Evidence / remaining work |
 | --- | --- | --- | --- |
-| R15 | Replace the unmaintained vault YAML parser (#18) | done | Codex issue-18, 2026-11-16, from main 9b82a71. All 17 storage tests passed on the old parser. The replacement passed the full locked Windows Rust suite (218 passed, 4 existing live tests ignored, binary/doc targets passed), including legacy fixtures and portable pack regressions. Fmt, strict Clippy, and diff checks passed. Cargo Audit reports zero vulnerabilities and four existing maintenance warnings. The lockfile contains neither `serde_yaml` nor `unsafe-libyaml`. |
+| R15 | Replace the unmaintained vault YAML parser (#18) | done | Codex issue-18, 2026-11-16, from main 9b82a71. All 17 storage tests passed on the old parser. The replacement passed the full locked Windows Rust suite (218 passed, 4 existing live tests ignored, binary/doc targets passed), including legacy fixtures and portable pack regressions. Fmt, strict Clippy, and diff checks passed. Cargo Audit reports zero vulnerabilities and four existing maintenance warnings. The lockfile contains neither `serde_yaml` nor `unsafe-libyaml`. PR #25 merged to main on 2026-11-16. Hosted CI run 43971841202 and CodeQL run 43971841134 passed. |
 | R14 | Make release publish preflight fail closed (#10) | done | Codex issue-10, 2026-11-16, from main aae7d64. Read-only GitHub CLI checks from an empty directory and nine stubbed workflow cases passed. All 55 Node unit tests and diff check passed. No hosted release workflow was run. |
 | R13 | Align output limits on context recovery (#9) | done | Codex issue-9, 2026-11-16, branch codex/9-context-retry-output from main a744ad4. Regression reproduced the failure and then passed all six cases across Ollama and OpenAI-compatible payloads. Focused and full locked Rust library tests passed (217 passed, 4 existing live tests ignored), as did fmt, strict all-target Clippy and diff check. Hosted and live-provider checks were not run. |
 | R12 | Update Rust dependencies flagged on PR #17 | done | Codex issue-8 follow-up, 2026-11-16. Cargo Audit passes with zero vulnerabilities and five unmaintained warnings. Windows locked Rust tests: 216 passed / 4 existing live tests ignored, binary and doc targets passed. fmt, strict all-target Clippy and diff check pass. The handoff records the remaining warnings and follow-up actions. |
@@ -81,6 +82,16 @@ The plan contains dependencies and acceptance criteria. This table is the author
 | T42 | Sherlock Holmes featured demonstration character | done | 23 playable files, 16 cited notes, 3 scenes, original portrait, detailed guides, embedded no-overwrite installer and featured UI. 184 Rust tests/49 frontend tests, fmt/Clippy/lint/typecheck/build and two-size UI harness pass. Final qwen2.5:7b real extraction/disk-reopen/new-session recall passed; earlier failed runs and remaining portrayal/native limitations are in docs/review/holmes-evaluation.md. |
 
 ## Active work and resumption
+
+Task: Cleopatra sample pack — landed on main. State: done in this commit.
+Owner/session and date: Grok, 2026-12-16. No other agents are active.
+Scope / files: `examples/characters/cleopatra`, `src-tauri/src/featured_tests.rs`, README, PROJECT, STATUS, HANDOFF.
+Completed: removed the later play session (one chat, five extracted episodic notes, and the `.tz-chatter` index) so the folder matches the 23-file manifest plus five author guides. R15 is already on main as PR #25.
+Verification: recorded in the 2026-12-16 handoff after the focused import test.
+Limitations: T18 visual and live llama.cpp/LM Studio evidence, issues #19–#22, the T39 packaged token check, and the T38 hosted dry-run remain. Publication stays on hold.
+Exact next step: continue T18, or narrow the Windows provider support claim. Do not reopen PR #25.
+
+The entries below are earlier resumption notes kept for their verification detail.
 
 Task: R06 — Revalidate initiative before commit (GitHub #3). State: done locally.
 Owner/session and date: Grok issue-3, 2026-10-27. No other agents are active on this branch.
