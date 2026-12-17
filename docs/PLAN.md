@@ -2,6 +2,14 @@
 
 This document defines work and acceptance criteria. `STATUS.md` is the sole live task-state tracker. Execute dependencies first; task order within a milestone can change when dependencies allow it.
 
+## R17 - Remove unmaintained proc-macro-error from the Linux GTK build (GitHub #19)
+
+Depends on: T01, T40. No product behavior change.
+
+Upgrade the Tauri/Wry Linux desktop stack to the release that uses GTK 0.19, WebKitGTK 4.1 bindings 3, and GLib 0.22. That series includes the RUSTSEC-2024-0429 iterator fix, so remove the vendored glib 0.18.5 patch and point the optimized regression at the crates.io glib the application links. Confirm neither `glib-macros` nor `gtk3-macros` still pulls `proc-macro-error` 1.x.
+
+Acceptance: `cargo tree --locked --manifest-path src-tauri/Cargo.toml --target all -i proc-macro-error` reports that no package matches, and Cargo Audit no longer reports RUSTSEC-2024-0370. The Linux desktop build, the full Rust test suite, and the optimized `glib-variant-regression` test pass. Smoke-test Linux window launch and the tray after the upgrade. The lockfile contains no glib below 0.20.
+
 ## R16 - Clear open Dependabot alerts
 
 Depends on: T01. No product behavior change.
