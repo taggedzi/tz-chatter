@@ -1172,3 +1172,27 @@ A later play session had been written into the example folder: chat `69ef5756-f1
 `docs/STATUS.md` now records the merged pull request and points the next action at the T18 release evidence, issues #19–#22, and the separate T38/T39 checks. Publication stays on hold.
 
 Verification on main after the cleanup: `cargo test --locked --manifest-path src-tauri/Cargo.toml --lib cleopatra_pack_imports_as_a_complete_vault` passed (1 passed, 222 filtered).
+
+## 2026-12-17 — R17 / GitHub #19: remove proc-macro-error from the Linux GTK build
+
+Scope and outcome: branch `fix/19-proc-macro-error` from main `3018b8c`. Tauri 2.13.1 (published 2026-12-12) is the stable release whose Linux backend uses gtk 0.19.0, gtk3-macros 0.19.0, glib-macros 0.22.11, webkit2gtk 3.1.0 (still system `webkit2gtk-4.1`), wry 0.58.2, tao 0.38.0, tray-icon 0.27.0, and libappindicator 0.10.0. Those macros do not depend on `proc-macro-error`. GLib 0.22.11 includes the RUSTSEC-2024-0429 iterator fix, so the vendored glib 0.18.5 patch, `vendor/README.md`, `tests/glibBackport.test.mjs`, the `.gitattributes` license exception, and `[patch.crates-io]` are removed. The regression member now depends on crates.io `glib` 0.22 with default features off. App `Cargo.toml` version requirements stay at the existing `"2"` ranges; the lockfile carries the bump. No application Rust or frontend source was edited. No GTK4 / WebKitGTK 6 port. No ADR.
+
+The lockfile has one glib, 0.22.11, from crates.io. `cargo tree --locked --manifest-path src-tauri/Cargo.toml --target all -i proc-macro-error` exits 101 with `package ID specification proc-macro-error did not match any packages`. `rg proc-macro-error src-tauri/Cargo.lock` finds nothing.
+
+Verification, with `CARGO_TARGET_DIR=/tmp/tz-chatter-r17-target` because this VirtualBox shared folder rejects Cargo's symlinks. Host rustc 1.98.1. CI apt packages were already installed (`libwebkit2gtk-4.1-dev` and the existing GTK 3 / ayatana set).
+
+- `cargo fmt --all --manifest-path src-tauri/Cargo.toml -- --check` passed.
+- `cargo test --locked --manifest-path src-tauri/Cargo.toml -- --test-threads=8` passed: library 218 passed, 0 failed, 4 ignored (live Ollama, live OpenAI-compatible Ollama, live Holmes, live OS credential store); binary and doc targets passed with 0 tests. This command uses default members and does not run `glib-variant-regression`.
+- `cargo test --locked --release --manifest-path src-tauri/Cargo.toml -p glib-variant-regression` passed: `variant_str_iter_all_affected_operations` and `variant_str_iter_empty_and_out_of_bounds`.
+- `cargo clippy --locked --all-targets --manifest-path src-tauri/Cargo.toml -- -D warnings` passed. The same Clippy command for `-p glib-variant-regression` passed.
+- `cargo build --locked --manifest-path src-tauri/Cargo.toml` passed. The debug binary at `/tmp/tz-chatter-r17-target/debug/tz-chatter` stayed up with `WebKitNetworkProcess` and `WebKitWebProcess` from `/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/`. AT-SPI application `tz-chatter` had one child, role `frame`, name `tz-chatter`. StatusNotifierWatcher listed `tray_icon_tray_app_<pid>` with Title `tz-chatter`, Status `Active`, and menu labels `Show tz-chatter` and `Quit tz-chatter`. EGL reported VMware “No 3D”; the process did not exit. The process was then killed and that tray item disappeared. Show, Quit, and initiative notifications were not clicked. No deb or AppImage was rebuilt.
+- `git diff --check` passed.
+- `cargo audit --file src-tauri/Cargo.lock` (cargo-audit 0.22.2) does not report RUSTSEC-2024-0370. It exits 1 on five vulnerabilities whose versions are unchanged from origin/main: `cookie` 0.18.2 (RUSTSEC-2026-0594), `serde_json` 1.0.151 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659), and `url` 2.5.8 (RUSTSEC-2026-0592). Warnings that do not fail the vulnerability gate: unmaintained `zbus_names` 4.3.4, `zvariant` 5.15.0, and `zvariant_derive` 5.15.0 (issues #20–#22), plus yanked `pin-project-lite` 0.2.17, `serde` 1.0.229, `serde_core` 1.0.229, and `serde_derive` 1.0.229. `npm audit --audit-level=high` also exits 1 on pre-existing critical `vite` 8.3.0–8.3.6 and `cross-spawn` 7.0.0–7.1.0; `package.json` was not changed. Those findings belong to the unmerged `security/dependabot-clear` branch, not this upgrade. A fresh audit of origin/main would report the same five Rust vulnerabilities and the same npm criticals.
+
+Not run: frontend `npm run test:unit` (system Node is 18.19.1 and rejects `--experimental-strip-types`; CI uses Node 24). The only JavaScript change is deleting `tests/glibBackport.test.mjs`, which asserted the removed vendor patch. Hosted CI and CodeQL were not observed. The release workflow was not dispatched.
+
+Files: `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock`, `src-tauri/security-tests/glib-variant/Cargo.toml`, `.gitattributes`, `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `README.md`, `docs/CODEQL_ALERT_REVIEW.md`, `docs/DEPENDENCY_MAINTENANCE.md`, `docs/PLAN.md`, `docs/STATUS.md`, this handoff, and the deleted `vendor/` tree and `tests/glibBackport.test.mjs`.
+
+Decisions added/superseded: none.
+
+Next action: review the pull request. Do not merge. Do not close issue #19 by hand. Do not import `security/dependabot-clear`. Leave issues #20–#22 open. Publication stays on hold.

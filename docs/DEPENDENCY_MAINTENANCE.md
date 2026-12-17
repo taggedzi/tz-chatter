@@ -4,7 +4,7 @@ Keep dependency updates reviewable and preserve any security backports until an 
 
 ## Before updating
 
-1. Check `vendor/README.md` for active source patches and their removal conditions.
+1. Inspect this document for any active source patch before changing a lockfile. There is no vendored crate override.
 2. Inspect the dependency tree and platform scope. A dependency may be reachable only on Linux, macOS, or Windows through a platform-specific Tauri backend.
 3. Read the upstream changelog and advisory before changing a version or removing a patch.
 
@@ -33,8 +33,8 @@ cargo tree --locked --manifest-path src-tauri/Cargo.toml --target x86_64-unknown
 
 Review the lockfile diff for unrelated upgrades, run `git diff --check`, and record the versions, advisories, platform checks, and any unavailable environments in `docs/STATUS.md` and `docs/HANDOFF.md`.
 
-## Active glib backport
+## GLib variant iterator
 
-The Linux GTK graph currently uses a vendored `glib 0.18.5` with the two-line fix from gtk-rs-core PR 1343 for RUSTSEC-2024-0429. Cargo selects it through `[patch.crates-io]`, and the regression harness points directly at the vendored crate so Dependabot does not create a duplicate version alert; do not replace it with an unrelated direct glib dependency or add a blanket audit ignore. Version-based scanners may continue to report the alert because the crate version remains 0.18.5.
+The Linux desktop stack resolves crates.io `glib` 0.22 through Tauri 2.13, GTK 0.19, and WebKitGTK 4.1 bindings 3. RustSec marks RUSTSEC-2024-0429 patched in `glib` >= 0.20.0; `glib` 0.22.11 contains that fix (`let mut p` and `&mut p` in `variant_iter.rs`). There is no `[patch.crates-io]` override and no vendored glib. `glib-macros` 0.22 and `gtk3-macros` 0.19 do not depend on `proc-macro-error`.
 
-When a compatible upstream release contains the fix, remove the Cargo patch, update the lockfile, keep the optimized regression, and remove the vendored crate only after the resolved tree contains no affected glib. If the fixed release is from an incompatible series, update the Tauri/GTK/WebKit stack first. Follow the complete procedure in `vendor/README.md`.
+The optimized `glib-variant-regression` member depends on `glib` 0.22 and must stay on the same series the application links. Do not add a second glib line or restore the 0.18.5 patch while this stack is in use. Before a later Tauri or GTK upgrade, confirm `cargo tree --locked --manifest-path src-tauri/Cargo.toml --target all -i glib` shows no version below 0.20 and that `proc-macro-error` is absent from the lockfile.

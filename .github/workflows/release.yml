@@ -116,7 +116,7 @@ jobs:
           cargo test --locked --manifest-path src-tauri/Cargo.toml
           cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 
-      - name: Test glib safety backport with optimizations
+      - name: Test glib variant iterator with optimizations
         run: cargo test --locked --release --manifest-path src-tauri/Cargo.toml -p glib-variant-regression
 
       - name: Audit Rust dependencies

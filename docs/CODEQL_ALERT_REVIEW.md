@@ -1,5 +1,7 @@
 # CodeQL alert review
 
+R17 removed `vendor/glib-0.18.5` on 2026-12-17. Alerts 3–15 pointed at that vendored tree, which is no longer in the repository. The application links crates.io `glib` 0.22.11. CodeQL still analyzes the application Rust and TypeScript. The historical review below records why those alerts were dismissed while the backport was present.
+
 Reviewed 2026-09-15 against main commit c313ada and GitHub alerts 3–15. All thirteen are classified library and located in vendor/glib-0.18.5; none is in tz-chatter application source. The crate is a complete published GLib 0.18.5 source copy with only the separate, documented variant_iter.rs safety backport. The glibBackport Node test verifies that claim. A search finds no direct glib, FromGlib, or unsafe use in src-tauri/src.
 
 | Alert | Source | Assessment | GitHub disposition |
@@ -13,4 +15,4 @@ Reviewed 2026-09-15 against main commit c313ada and GitHub alerts 3–15. All th
 | [14](https://github.com/taggedzi/tz-chatter/security/code-scanning/14) | translate.rs:2575 | An unsafe GPtrArray conversion reads len; validity of the array pointer is the caller's FFI contract. | Won't fix in upstream crate |
 | [15](https://github.com/taggedzi/tz-chatter/security/code-scanning/15) | collections/ptr_slice.rs:900 | The loop drops a pointer-wrapper element and writes null to its still-allocated array slot. Dropping an element does not free the slot. | False positive |
 
-The won't fix entries are scoped triage judgments, not proof that arbitrary pointers into GLib are safe. Rewriting the upstream FFI layer solely to silence these heuristic alerts would break the exact-source provenance of T40's targeted backport and require upstream ownership and platform verification. Keep CodeQL analyzing vendor/ so future findings remain visible. Retain the optimized Linux GLib regression and RustSec dependency audit. Reassess these entries when the GLib override is replaced with a compatible upstream release or a concrete unsafe call path is found.
+The won't fix entries were scoped triage judgments for the removed vendored tree, not proof that arbitrary pointers into GLib are safe. The 0.18.5 override has been replaced by upstream `glib` 0.22. Keep the optimized Linux GLib regression and the RustSec dependency audit. CodeQL continues to analyze application source.
