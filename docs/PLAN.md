@@ -2,6 +2,14 @@
 
 This document defines work and acceptance criteria. `STATUS.md` is the sole live task-state tracker. Execute dependencies first; task order within a milestone can change when dependencies allow it.
 
+## R16 - Clear open Dependabot alerts
+
+Depends on: T01. No product behavior change.
+
+Raise the locked Vite release to the first patched 8.3 line, force the transitive `cross-spawn`, `minimatch`, and `semver` versions that close the open npm advisories, and bump Rust `cookie`, `serde_json`, and `url` to the patched releases Cargo Audit accepts. Keep the bumps inside existing parent ranges except where a parent range cannot reach the patched `minimatch` or `semver` line.
+
+Acceptance: GitHub Dependabot alerts 10–15 are addressed by the lockfiles (`vite` >= 8.3.7, `cross-spawn` >= 7.1.1, `minimatch` >= 11.0.8, `cookie` >= 0.18.3). `npm audit` and `cargo audit` report no vulnerabilities. Frontend unit tests, lint, typecheck, and build pass. The locked Rust library suite passes.
+
 ## R15 - Replace the unmaintained vault YAML parser (GitHub #18)
 
 Depends on: T03, R12.
