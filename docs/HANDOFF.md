@@ -1172,3 +1172,13 @@ A later play session had been written into the example folder: chat `69ef5756-f1
 `docs/STATUS.md` now records the merged pull request and points the next action at the T18 release evidence, issues #19–#22, and the separate T38/T39 checks. Publication stays on hold.
 
 Verification on main after the cleanup: `cargo test --locked --manifest-path src-tauri/Cargo.toml --lib cleopatra_pack_imports_as_a_complete_vault` passed (1 passed, 222 filtered).
+
+## 2026-12-16 - R16: clear open Dependabot alerts
+
+Branch `security/dependabot-clear` from main `3018b8c`. Dependabot alerts 10-15 were open: critical vite 8.3.5 (GHSA-p4f5-76q4-ffq7, patched 8.3.7), high cross-spawn 7.0.6 (GHSA-w3gc-668g-rf8f and GHSA-m6qr-m48x-3xhh, patched 7.1.1), medium minimatch 10.2.6 (GHSA-c859-jr93-m5j4 and GHSA-g3hv-75wg-m249, patched only on 11.0.8+), and medium cookie 0.18.2 (GHSA-8wcq-xq25-7fhm, patched 0.18.3).
+
+`package.json` now requires vite `^8.3.7`. npm overrides pin cross-spawn 7.1.1, minimatch 11.0.13, Babel semver 6.3.2, and typescript-eslint semver 7.8.6. The semver pins close GHSA-rfgr-cjwv-66j6, which `npm audit` reported during the install and which was not yet a Dependabot alert. ESLint and typescript-eslint still declare minimatch `^10`, so the 11.0.13 override is required. Cargo.lock moves cookie 0.18.2 to 0.18.3, serde_json 1.0.151 to 1.0.157, url 2.5.8 to 2.5.9, and form_urlencoded 1.2.2 to 1.2.3. The serde_json and url bumps were not in the six open alerts; current Cargo Audit failed on them and would have failed CI.
+
+Verification: `npm audit` reported 0 vulnerabilities. `cargo audit --file src-tauri/Cargo.lock` reported 0 vulnerabilities and 9 allowed warnings (chrono, proc-macro-error, zbus_names, zvariant, zvariant_derive unmaintained; pin-project-lite, serde, serde_core, and serde_derive yanked). `npm run test:unit` passed 55 tests. `npm run lint`, `npm run typecheck`, and `npm run build` (Vite 8.3.7) passed. `cargo test --locked --manifest-path src-tauri/Cargo.toml --lib` passed 219 tests with 4 existing live tests ignored. Fmt, Clippy, binary/doc targets, and hosted CI were not run.
+
+Files: package.json, package-lock.json, src-tauri/Cargo.lock, docs/PLAN.md, docs/STATUS.md, and this entry. Next action: push the branch, open a pull request, and merge after hosted CI so Dependabot can close alerts 10-15. Publication stays on hold.

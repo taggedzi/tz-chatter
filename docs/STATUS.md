@@ -5,10 +5,11 @@ Last updated: 2026-12-16
 ## Current position
 
 - Project phase: T16 Windows tray and notification behavior is verified. The Milestone 7 leftover is T18.
+- Active task: none. R16 is implemented on `security/dependabot-clear` and waiting for review.
 - Implemented: project documentation, agent continuity system, local Git source control, Tauri desktop shell, provider connections, portable vault storage, conversation lifecycle with restart resume, bounded prompt construction, rebuildable lexical memory indexing, guarded lexical and hybrid memory retrieval, memory review UI, per-turn context inspection, automatic completed-turn extraction enqueue/worker validation, durable initiative eligibility, labeled initiative delivery with silence/stale-work handling, the first validated portable character-pack workflow, T19/A01-A15 and R02 reliability remediation, auto-write of validated memories, hybrid retrieval by default with lexical fallback, portable user persona plus reusable scene locals, portable character portraits, session titles/search/in-place archive, last-exchange edit/regenerate/continue, per-character model and sampling, contradiction/supersession review, keyboard-first chat, an in-app composer emoji picker, and R03 GUI coherence remediation.
 - T01 delivered: React/TypeScript shell, Rust command boundary, frontend/Rust lockfiles, validation scripts, and a Windows launch check.
 - Repository: `main` tracks `origin/main` at `https://github.com/taggedzi/tz-chatter.git`. R15 is merged at `5ca3da9` (PR #25).
-- Active task: none. The Cleopatra sample pack is in the tree and matches its 23-file manifest.
+- The Cleopatra sample pack is in the tree and matches its 23-file manifest.
 - Sample pack: `examples/characters/cleopatra` is a free-standing importable portrayal (identity, persona, three scenes, sixteen locked notes, one pinned limit, portrait, no transcript). It is not embedded. Holmes remains the featured installer. Import through Settings → Vault, then Characters → Add.
 - Next action: finish T18 visual Windows interaction and a live llama.cpp or LM Studio check, or narrow the support claim. GitHub issues #19–#22 are the remaining unmaintained Linux D-Bus/GTK warnings. The T39 packaged token check and the T38 hosted dry-run stay separate. Publication stays on hold.
 - Release readiness: hold public release pending the remaining gate. R02/R03 changes are covered by 172 passing Rust tests, 42 frontend unit tests, fmt/strict Clippy/lint/typecheck/build, and the R03 render harness; native computer-use initialization failed, so browser review used synthetic IPC and is not desktop/tray/accessibility verification. Current Windows Ollama native and compatible smoke tests pass; LM Studio :1234 is unavailable. Prior T33 Linux chat used a stub. macOS remains unverified.
@@ -21,6 +22,7 @@ The plan contains dependencies and acceptance criteria. This table is the author
 
 | ID | Task | State | Evidence / remaining work |
 | --- | --- | --- | --- |
+| R16 | Clear open Dependabot alerts 10–15 | done | Grok, 2026-12-16, branch `security/dependabot-clear` from main `3018b8c`. Lockfile: vite 8.3.7, cross-spawn 7.1.1, minimatch 11.0.13, semver 6.3.2 and 7.8.6, cookie 0.18.3, serde_json 1.0.157, url 2.5.9. `npm audit` 0 vulnerabilities. `cargo audit` 0 vulnerabilities and 9 allowed warnings (5 unmaintained, 4 yanked). Frontend: 55 unit tests, lint, typecheck, and Vite 8.3.7 build passed. Rust: `cargo test --locked --lib` 219 passed / 4 ignored. Hosted CI and the default-branch Dependabot rescan are still required before the alerts can close. |
 | R15 | Replace the unmaintained vault YAML parser (#18) | done | Codex issue-18, 2026-11-16, from main 9b82a71. All 17 storage tests passed on the old parser. The replacement passed the full locked Windows Rust suite (218 passed, 4 existing live tests ignored, binary/doc targets passed), including legacy fixtures and portable pack regressions. Fmt, strict Clippy, and diff checks passed. Cargo Audit reports zero vulnerabilities and four existing maintenance warnings. The lockfile contains neither `serde_yaml` nor `unsafe-libyaml`. PR #25 merged to main on 2026-11-16. Hosted CI run 43971841202 and CodeQL run 43971841134 passed. |
 | R14 | Make release publish preflight fail closed (#10) | done | Codex issue-10, 2026-11-16, from main aae7d64. Read-only GitHub CLI checks from an empty directory and nine stubbed workflow cases passed. All 55 Node unit tests and diff check passed. No hosted release workflow was run. |
 | R13 | Align output limits on context recovery (#9) | done | Codex issue-9, 2026-11-16, branch codex/9-context-retry-output from main a744ad4. Regression reproduced the failure and then passed all six cases across Ollama and OpenAI-compatible payloads. Focused and full locked Rust library tests passed (217 passed, 4 existing live tests ignored), as did fmt, strict all-target Clippy and diff check. Hosted and live-provider checks were not run. |
@@ -83,13 +85,13 @@ The plan contains dependencies and acceptance criteria. This table is the author
 
 ## Active work and resumption
 
-Task: Cleopatra sample pack — landed on main. State: done in this commit.
+Task: R16 — clear open Dependabot alerts 10–15. State: done locally on `security/dependabot-clear`.
 Owner/session and date: Grok, 2026-12-16. No other agents are active.
-Scope / files: `examples/characters/cleopatra`, `src-tauri/src/featured_tests.rs`, README, PROJECT, STATUS, HANDOFF.
-Completed: removed the later play session (one chat, five extracted episodic notes, and the `.tz-chatter` index) so the folder matches the 23-file manifest plus five author guides. R15 is already on main as PR #25.
-Verification: recorded in the 2026-12-16 handoff after the focused import test.
-Limitations: T18 visual and live llama.cpp/LM Studio evidence, issues #19–#22, the T39 packaged token check, and the T38 hosted dry-run remain. Publication stays on hold.
-Exact next step: continue T18, or narrow the Windows provider support claim. Do not reopen PR #25.
+Scope / files: `package.json`, `package-lock.json`, `src-tauri/Cargo.lock`, `docs/PLAN.md`, `docs/STATUS.md`, `docs/HANDOFF.md`.
+Completed: vite 8.3.7, cross-spawn 7.1.1, minimatch 11.0.13, semver 6.3.2 and 7.8.6, cookie 0.18.3, serde_json 1.0.157, url 2.5.9 (and form_urlencoded 1.2.3). Parent ranges could not reach patched minimatch or the two semver majors, so those are npm overrides.
+Verification: npm audit 0 vulnerabilities; cargo audit 0 vulnerabilities and 9 allowed warnings; 55 frontend tests, lint, typecheck, and build passed; `cargo test --locked --lib` 219 passed / 4 ignored.
+Limitations: alerts stay open until this branch is on the default branch and Dependabot rescans. Unmaintained and yanked Rust warnings remain. T18 visual and live llama.cpp/LM Studio evidence, issues #19–#22, the T39 packaged token check, and the T38 hosted dry-run remain. Publication stays on hold.
+Exact next step: open the pull request, wait for hosted CI, and merge to clear alerts 10–15. Do not reopen PR #25.
 
 The entries below are earlier resumption notes kept for their verification detail.
 
