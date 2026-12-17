@@ -1195,4 +1195,6 @@ Files: `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock`, `src-tauri/security-tests
 
 Decisions added/superseded: none.
 
-Next action: review the pull request. Do not merge. Do not close issue #19 by hand. Do not import `security/dependabot-clear`. Leave issues #20–#22 open. Publication stays on hold.
+Pull request: https://github.com/taggedzi/tz-chatter/pull/27 (`84bbbde`). It was not merged. Issue #19 stays open until that merge. Hosted CI had not reported a result when this entry was written.
+
+Next action: review pull request #27. Do not merge. Do not close issue #19 by hand. Do not import `security/dependabot-clear`. Leave issues #20–#22 open. Publication stays on hold.
